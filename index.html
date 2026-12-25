@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>放課後デイサービス情報ポータル｜石神井特別支援学校PTA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-bar">
+    <p class="site-name">石神井特別支援学校PTA<br>放課後デイサービス情報ポータル</p>
+    <nav class="site-nav" aria-label="メニュー">
+      <a href="#city">市区からさがす</a>
+      <a href="#list">施設一覧</a>
+      <a href="#review">口コミを投稿</a>
+    </nav>
+  </div>
+  <div class="hero-copy">
+    <h1>放課後の、<br class="sp-only">すきな場所を<br class="sp-only">みつけよう。</h1>
+    <!-- 施設数は data.json から計算して入ります -->
+    <p class="sp-only">3つの市区の<span data-total-count></span>施設を、<br>保護者の口コミといっしょに。</p>
+    <p class="pc-only">西東京市・武蔵野市・練馬区の<span data-total-count></span>施設を、保護者の口コミといっしょに。</p>
+  </div>
+  <picture>
+    <source media="(min-width: 768px)" srcset="images/hero.svg" width="1280" height="560">
+    <img class="hero-image" src="images/hero-sp.svg" width="750" height="620" alt="放課後の部屋で遊ぶ子どもたちと、見守るスタッフ">
+  </picture>
+</header>
+
+<main>
+  <section class="city-pick" id="city">
+    <h2>どの市区でさがす？</h2>
+    <div class="city-cards">
+      <a class="city-card city-nishitokyo" href="#list" data-city-card="西東京市">
+        <span class="city-card-text">
+          <span class="city-card-name">西東京市</span>
+          <span class="city-card-count"><span class="num" data-city-count="西東京市"></span> 施設</span>
+        </span>
+        <img src="images/nishitokyo.svg" alt="" width="420" height="300" loading="lazy">
+      </a>
+      <a class="city-card city-musashino" href="#list" data-city-card="武蔵野市">
+        <span class="city-card-text">
+          <span class="city-card-name">武蔵野市</span>
+          <span class="city-card-count"><span class="num" data-city-count="武蔵野市"></span> 施設</span>
+        </span>
+        <img src="images/musashino.svg" alt="" width="420" height="300" loading="lazy">
+      </a>
+      <a class="city-card city-nerima" href="#list" data-city-card="練馬区">
+        <span class="city-card-text">
+          <span class="city-card-name">練馬区</span>
+          <span class="city-card-count"><span class="num" data-city-count="練馬区"></span> 施設</span>
+        </span>
+        <img src="images/nerima.svg" alt="" width="420" height="300" loading="lazy">
+      </a>
+    </div>
+  </section>
+
+  <section id="list">
+    <!-- 検索と絞り込み -->
+    <div class="search-panel">
+      <label for="searchInput">ことばでさがす</label>
+      <input type="search" id="searchInput" placeholder="施設名・住所・口コミ" autocomplete="off">
+      <div class="chip-row">
+        <div class="chips" role="group" aria-label="絞り込み">
+          <button class="chip city-nishitokyo" type="button" data-city="西東京市" aria-pressed="false">西東京市</button>
+          <button class="chip city-musashino" type="button" data-city="武蔵野市" aria-pressed="false">武蔵野市</button>
+          <button class="chip city-nerima" type="button" data-city="練馬区" aria-pressed="false">練馬区</button>
+          <button class="chip chip-juji" type="button" id="jujiChip" aria-pressed="false">重症心身障害児対応</button>
+        </div>
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <!-- 施設の一覧（app.js が data.json から作ります） -->
+    <div id="facilityList">
+      <p class="loading" id="loadingMsg">読み込み中…</p>
+    </div>
+  </section>
+
+  <!-- 口コミの呼びかけ -->
+  <section class="call" id="review">
+    <div class="call-inner">
+      <div class="call-text">
+        <h2>あなたの口コミが、<br>だれかの安心になる。</h2>
+        <p>通ってみた感想や、情報の変更を教えてください。<br class="pc-only">いただいた口コミは、役員が確認してから掲載します。</p>
+        <div class="call-links">
+          <a class="btn btn-dark" href="https://docs.google.com/forms/d/e/1FAIpQLSc_t4HbBOW7zojC4bIoz1OR8qEUVekMtpwXNjqghwbX-fGMgw/viewform" target="_blank" rel="noopener">口コミを投稿する</a>
+          <a class="btn btn-light" href="https://docs.google.com/forms/d/e/1FAIpQLSd-RPua2cF5l8owzfruNEXcDQLzvuqIO8__LLlOBluM_NL4hA/viewform?usp=pp_url" target="_blank" rel="noopener">情報の修正を依頼する</a>
+        </div>
+      </div>
+      <img src="images/review.svg" alt="スマホを手に、口コミを話し合う保護者" width="440" height="340" loading="lazy">
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-note">
+      <h2>ご利用にあたって</h2>
+      <p>掲載情報は各市区の公開資料をもとにしています。最新の情報は、各施設に直接お問い合わせください。このページはPTA会員向けです。URLの外部への共有はご遠慮ください。</p>
+    </div>
+    <p class="footer-sign">石神井特別支援学校PTA<br><span id="lastUpdated"></span></p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
